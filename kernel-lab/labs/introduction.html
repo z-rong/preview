@@ -1,0 +1,2287 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="介绍操作系统 2 实验的规则和目标，介绍实验文档，介绍 Linux 内核及相关资源" name="description" />
+<meta content="内核, 内核编程, Linux, cscope, LXR, gdb, addr2line, dump_stack" name="keywords" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>介绍 &mdash; Linux 内核实验中文教程  文档</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=02930ecb" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7d86a446"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=540d3cec"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="搜索" href="../search.html" />
+    <link rel="next" title="内核模块" href="kernel_modules.html" />
+    <link rel="prev" title="基础设施" href="infrastructure.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Linux 内核实验中文教程
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../so2/index.html">操作系统 2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../so2/grading.html">SO2——基本规则和评分</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/grading.html#id1">基本规则</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id2">1. 实验室</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id3">2. 分配作业的最后期限</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id4">3. 作业演示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id5">4. 作业规则</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id6">5. 抄袭作业的惩罚</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id7">6. 补考/提分</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id8">7. 重新上课</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/grading.html#id9">评分</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id10">1. 讲座（3 分）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id11">2. 实验（2分）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/grading.html#id12">3. 作业（5 分 + 额外加分）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec1-intro.html">SO2 课程 01——课程概要以及 Linux 内核介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id2">团队</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id3">课程定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id4">资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id5">社区</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id6">评分</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id7">课程目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id8">实验和作业目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id9">必修课程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id10">关于课程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id11">课程列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id12">关于实验</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id13">关于主题</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id14">主题列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id15">课程参考书目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id16">实验参考书目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id18">课程目标:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#id19">基本的操作系统名词和概念</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id20">用户与内核的比较</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id22">典型的操作系统架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id23">单体内核</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id24">微内核</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id26">微内核与单体内核的比较</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id27">地址空间</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id28">用户和内核共享虚拟地址空间</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id29">执行上下文</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id30">多任务处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id31">抢占式内核</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id32">可分页的内核内存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id33">内核堆栈</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id34">可移植性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#asmp">非对称多处理（ASMP）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#smp">对称多处理（SMP）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#cpu">CPU 可扩展性</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec1-intro.html#linux">Linux 内核概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id35">Linux 开发模型</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id36">维护者层次结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id37">Linux 源代码布局</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec1-intro.html#id38">Linux 内核结构</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec2-syscalls.html">SO2 课程 02——系统调用</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec2-syscalls.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec2-syscalls.html#linux">Linux 系统调用实现</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec2-syscalls.html#id4">系统调用表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec2-syscalls.html#id5">系统调用参数处理</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec2-syscalls.html#vdso">虚拟动态共享对象 (VDSO)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec2-syscalls.html#id6">通过系统调用访问用户空间</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec3-processes.html">SO2 课程 03——进程</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#id3">课程目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#id4">进程和线程</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id5">进程资源概述</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#struct-task-struct"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">task_struct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#task-struct">检查 task_struct</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id6">测验：查看任务以确定打开的文件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id7">线程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id8">克隆系统调用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id9">命名空间和“容器”</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id10">访问当前进程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#current-x86">测验：current 宏的先前实现（x86）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#id11">上下文切换</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id12">测验：上下文切换</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#id13">阻塞和唤醒任务</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id14">任务状态</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id15">阻塞当前线程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id16">唤醒任务</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#id17">任务抢占</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id18">非抢占式内核</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id19">抢占式内核</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#id20">进程上下文</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id21">内核线程</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec3-processes.html#gdb">使用 gdb 脚本进行内核检查</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec3-processes.html#id22">测验：内核 gdb 脚本</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec4-interrupts.html">SO2 课程 04——中断</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec4-interrupts.html#id3">课堂目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec4-interrupts.html#id4">什么是中断？</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id5">异常</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id6">测验：中断术语</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec4-interrupts.html#id7">硬件概念</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id8">可编程中断控制器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#smp">在 SMP 系统中的中断控制器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id9">中断控制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id10">中断优先级</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id11">测验：硬件概念</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec4-interrupts.html#x86">x86 架构上的中断处理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id12">中断描述符表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id13">中断处理程序地址</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id14">中断处理程序的栈</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id15">处理中断请求</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id16">从中断处理程序返回</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id17">检查 x86 中断处理过程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id18">测验：x86 中断处理</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec4-interrupts.html#linux">Linux 中的中断处理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id19">嵌套中断和异常</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id20">中断上下文</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id21">可延迟操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#soft-irq">软中断（Soft IRQ）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id26">网络包泛洪示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#tasklet">任务（tasklet）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id27">工作队列</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id28">定时器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id31">可延迟操作摘要</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec4-interrupts.html#id32">测验：Linux 中断处理</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec5-smp.html">SO2 课程 05——对称多处理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id3">课堂目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id4">基本同步</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#linux">Linux 内核并发源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id5">原子操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id6">禁用抢占（中断）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id7">自旋锁</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id8">多处理器系统中的缓存一致性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id9">优化的自旋锁</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id10">进程和中断上下文同步</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#mutexes">互斥锁（Mutexes）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#cpu">CPU 独占数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#id13">内存顺序和屏障</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec5-smp.html#read-copy-update-rcu">读-复制-更新（Read Copy Update，RCU）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec6-address-space.html">SO2 课程 06——地址空间</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec6-address-space.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec6-address-space.html#x86-mmu">x86 MMU</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id4">选择器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id9">段描述符</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#linux">Linux 中的分段</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id10">检查选择器和段</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#x86">x86 分页</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id11">页表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id12">Linux 分页</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#tlb">转译后备缓冲区（TLB）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec6-address-space.html#id13">Linux 地址空间</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id14">32 位系统的地址空间选项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id15">线性映射</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id16">高内存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id17">固定映射的线性地址</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id18">临时映射</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec6-address-space.html#id19">永久映射</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec7-memory-management.html">SO2 课程 07——内存管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec7-memory-management.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec7-memory-management.html#id4">物理内存管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#id5">内存区域</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#id6">非均匀内存访问</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#id7">页面分配</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#linux">Linux 的实现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#id8">小型分配</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#slab">SLAB 架构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec7-memory-management.html#id9">虚拟内存管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec7-memory-management.html#id10">地址空间描述符</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec7-memory-management.html#id11">缺页处理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec8-filesystems.html">SO2 课程 08——文件系统管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec8-filesystems.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec8-filesystems.html#id4">文件系统抽象</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec8-filesystems.html#id5">文件系统操作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id6">挂载文件系统</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id7">打开文件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id8">查询文件属性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id9">从文件读取数据</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id10">向文件写入数据</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id11">关闭文件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id12">目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id13">创建文件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id14">删除文件</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec8-filesystems.html#linux">Linux 虚拟文件系统</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id15">超级块操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#inode">Inode 操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id16">Inode 缓存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id17">目录项缓存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec8-filesystems.html#id18">页面缓存</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec9-debugging.html">SO2 课程 09——内核调试</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#oops-panic">解码 oops/panic</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#oops">解码 oops</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#addr2line">addr2line</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#objdump">objdump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#gdb">gdb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#id4">内核崩溃</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#id5">列表调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#id6">内存调试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#slab">SLAB 调试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#debug-pagealloc">DEBUG_PAGEALLOC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#kasan">KASan</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec9-debugging.html#kmemleak">Kmemleak</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#lockdep">Lockdep 检查器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#perf">perf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec9-debugging.html#id7">其他工具</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec10-networking.html">SO2 课程 10——网络</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id4">网络管理概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#sockets">Sockets 实现概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id5">Sockets 系列和协议</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec10-networking.html#udp">示例：UDP 发送</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id6">网络处理阶段</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id7">数据包路由</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec10-networking.html#id8">路由表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec10-networking.html#id9">路由策略数据库</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec10-networking.html#id10">路由表处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec10-networking.html#id11">转发信息数据库</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#netfilter">Netfilter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#skb-sk-buff">网络数据包/skb（结构 sk_buff）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id12">网络设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec10-networking.html#id13">硬件和软件加速技术</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec11-arch.html">SO2 课程 11——体系结构层</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec11-arch.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec11-arch.html#id4">体系结构层概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#boot">引导（boot）过程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id5">引导过程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id6">内存设置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#mmu">MMU 管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id7">线程管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id8">时间管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id9">中断和异常管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id10">系统调用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id11">平台驱动程序</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec11-arch.html#id12">机器特定代码</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec11-arch.html#id13">引导过程概述</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lec12-virtualization.html">SO2 课程 12——虚拟化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#id3">课程目标：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#emulation">模拟（emulation）基础知识</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#virtualization">虚拟化（virtualization）基础知识</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#id4">经典虚拟化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#id5">软件虚拟化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#mmu">MMU 虚拟化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec12-virtualization.html#id6">影子页表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec12-virtualization.html#id7">延迟影子同步</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#i-o-emulation">I/O 仿真（emulation）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#id8">部分虚拟化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#intel-vt-x">Intel VT-x</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec12-virtualization.html#id9">虚拟机控制结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec12-virtualization.html#id10">虚拟机进入和退出</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec12-virtualization.html#id11">虚拟机执行控制字段</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#id12">扩展页表</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lec12-virtualization.html#vpid">VPID</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#i-o">I/O 虚拟化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#qemu">qemu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#kvm">KVM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#hypervisor">类型 1 和类型 2 的 Hypervisor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lec12-virtualization.html#xen">Xen</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab1-intro.html">SO2 实验 01——介绍</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id2">关于本实验</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id3">参考资料</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id4">文档</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id5">内核模块概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id6">内核模块示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id7">编译内核模块</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id8">加载/卸载内核模块</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id9">内核模块调试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#objdump">objdump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#addr2line">addr2line</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#minicom">minicom</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#netconsole">netconsole</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#printk">Printk 调试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id10">动态调试</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#kdb">KDB：内核调试器</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id12">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id13">备注</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id14">1. 内核模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id15">2. Printk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id16">3. 错误</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id17">4. 子模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id18">5. 内核 oops</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id19">6. 模块参数</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id21">7. 进程信息</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#good-to-know">了解更多</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id23">源代码导航</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#cscope">cscope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#clangd">clangd</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#kscope">Kscope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#lxr-cross-reference">LXR Cross-Reference</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#sourceweb">SourceWeb</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab1-intro.html#id24">内核调试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#gdb-linux">gdb（Linux）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab1-intro.html#id25">获取堆栈跟踪</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab2-kernel-api.html">SO2 实验 02——内核 API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#id3">访问内存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#id4">执行上下文</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#id5">锁定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#preemptivity">可抢占性（preemptivity）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#linux-api">Linux 内核 API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id6">表示错误的约定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id7">字符串处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#printk">printk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id8">内存分配</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id9">列表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id10">自旋锁</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#mutex">互斥锁（Mutex）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#atomic-variables">原子变量</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id13">原子位操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab2-kernel-api.html#id14">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id15">0. 简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#linux">1. Linux 内核中的内存分配</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id16">2. 在原子上下文中睡眠</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id17">3. 使用内核内存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id18">4. 使用内核列表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id19">5. 使用内核列表进行进程处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id20">6. 同步列表工作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab2-kernel-api.html#id21">7. 在我们的列表模块中测试模块调用</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab3-device-drivers.html">SO2 实验 03——字符设备驱动</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id3">主设备号和次设备号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id4">字符设备的数据结构</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#struct-file-operations"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">file_operations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#inode-file"><code class="docutils literal notranslate"><span class="pre">inode</span></code> 和 <code class="docutils literal notranslate"><span class="pre">file</span></code> 结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id5">实现操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id6">字符设备的注册和注销</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#access-to-process-address-space">访问进程地址空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id8">打开和释放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id11">读取和写入</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#ioctl">ioctl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id13">等待队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id14">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id15">0. 简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id16">1. 注册/注销</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id17">2. 注册一个已注册的主设备号</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id18">3. 打开和关闭</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id19">4. 访问限制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id20">5. 读操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id21">6. 写操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id22">7. ioctl 操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab3-device-drivers.html#id23">额外练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id24">带消息的 ioctl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#id25">使用等待队列的 ioctl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab3-device-drivers.html#o-nonblock">O_NONBLOCK 实现</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab4-interrupts.html">SO2 实验 04——I/O 访问和中断</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id2">背景信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id3">访问硬件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#i-o">请求访问 I/O 端口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id4">访问 I/O 端口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id5">5. 从用户空间访问 I/O 端口</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id6">中断处理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id7">请求中断</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id8">中断处理程序的实现</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id9">锁定</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id12">中断统计</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id13">进一步阅读</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id14">串口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id16">并行端口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id19">键盘控制器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#linux">Linux 设备驱动程序</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id21">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id22">0. 简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id25">键盘驱动程序</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id26">1. 请求 I/O 端口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id27">2. 中断处理例程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#ascii">3. 将 ASCII 键存储到缓冲区</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id32">4. 读取缓冲区</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#id33">5. 重置缓冲区</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab4-interrupts.html#id34">额外练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab4-interrupts.html#kfifo">1. kfifo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab5-deferred-work.html">SO2 实验 05——延迟工作</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#id2">背景信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#softirqs">软中断（Softirqs）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#tasklet">tasklet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#timer">定时器（Timer）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#locking">锁定（Locking）</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#id5">工作队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#id6">内核线程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#id7">进一步阅读</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab5-deferred-work.html#id13">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id14">0. 简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id15">1. 定时器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id16">2. 周期性定时器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#ioctl">3. 使用 ioctl 控制定时器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id17">4. 阻塞操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id18">5. 工作队列</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id19">6. 内核线程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab5-deferred-work.html#id20">7. 定时器和进程之间共享的缓冲区</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab6-memory-mapping.html">SO2 实验 06——内存映射</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id3">用于内存映射的结构</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#struct-page"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">page</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#struct-vm-area-struct"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">vm_area_struct</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#struct-mm-struct"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">mm_struct</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id4">设备驱动程序的内存映射</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id5">进一步阅读</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id8">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id9">1. 将连续的物理内存映射到用户空间</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id10">2. 将非连续的物理内存映射到用户空间</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#id11">3. 在映射内存中进行读写操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab6-memory-mapping.html#procfs">4. 在 procfs 中显示内存映射</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab7-block-device-drivers.html">SO2 实验 07——块设备驱动</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#i-o">注册块 I/O 设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id3">注册磁盘</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#struct-gendisk"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">gendisk</span></code> 结构体</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#struct-block-device-operations"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">block_device_operations</span></code> 结构体</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id4">请求队列——多队列块层</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id6">软件分段队列</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id7">硬件调度队列</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id8">标签集</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id9">创建和删除请求队列</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id10">用于处理请求队列的有用函数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id11">块设备的请求</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id12">创建请求</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id13">处理请求</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#struct-bio"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id14">创建 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id15">提交 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#bio-completion">等待 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构的完成</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id17">初始化 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#bio-content">如何使用 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构的内容</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id19">释放 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id20">在 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 级别设置请求队列</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id21">进一步阅读</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id25">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id26">0. 简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id27">1. 块设备</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id28">2. 磁盘注册</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#ram">3. RAM 磁盘</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id32">4. 从磁盘读取数据</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id33">5. 将数据写入磁盘</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab7-block-device-drivers.html#id34">6. 在 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 级别处理请求队列中的请求</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab8-filesystems-part1.html">SO2 实验 08——文件系统驱动（第一部分）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#vfs">虚拟文件系统（VFS）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id2">常见的文件系统模型</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id3">超级块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#inode">inode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#file">file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id7">目录项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id8">注册和注销文件系统</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#mount-kill-sb">mount 和 kill_sb 函数</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id9">VFS 中的超级块</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#superblocksection">超级块操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#fill-super"><code class="xref c c-func docutils literal notranslate"><span class="pre">fill_super()</span></code> 函数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#buffercachesection">缓冲区缓存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id12">函数和有用的宏</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id13">进一步阅读</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#id19">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#myfs">myfs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab8-filesystems-part1.html#minfs">minfs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab9-filesystems-part2.html">SO2 实验 09——文件系统驱动程序（第二部分）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#inode">Inode</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id2">inode 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id3">Inode 操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#file">file 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#fileinodes">常规文件索引节点</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#fileoperations">常规文件索引节点操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#addressspaceoperations">地址空间操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#dentry">Dentry 结构体</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id11">Dentry 操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#directoryinodes">目录索引节点操作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id13">创建索引节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id14">创建目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id15">创建链接</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id16">创建符号链接</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id17">删除链接</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id18">删除目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id19">在目录中搜索索引节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id20">遍历目录中的条目</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#bitmapoperations">位图操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id22">进一步阅读</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#id28">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#myfs">myfs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab9-filesystems-part2.html#minfs">minfs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab10-networking.html">SO2 实验 10——网络</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#id2">概述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#id3">用户空间中的网络编程</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#linux">Linux 网络编程</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#struct-socket"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">socket</span></code> 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#struct-sock"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">sock</span></code> 结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#struct-sk-buff"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">sk_buff</span></code> 结构体</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#conversions">转换</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#netfilter">netfilter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#netcat">netcat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#id18">进一步阅读</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab10-networking.html#id23">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#id24">1. 在内核空间中显示数据包</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#id26">2. 按目标地址进行过滤</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#tcp-socket">3. 监听 TCP socket</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#id27">4. 在内核空间接受连接</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab10-networking.html#id28">5. UDP 套接字发送方</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html">SO2 实验 11——ARM 内核开发</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id2">片上系统</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id4">板级支持软件包</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id5">工具链</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#arm-linux">编译 ARM 版 Linux 内核</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#linux">Linux 内核镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#rootfs">Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id6">设备树</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#qemu">Qemu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id7">练习</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id8">0. 简介</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id9">1. 启动</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#cpu">2. CPU 信息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#i-o">3. I/O 内存</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#hello-world">4. Hello World</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab11-arm-kernel-development.html#id10">5. 简单设备</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/lab12-kernel-profiling.html">SO2 实验 12——内核分析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id1">实验目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id2">概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id3">分析工具</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#perf">perf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#ps">ps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#time">time</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#top">top</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id4">性能分析方法论</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id5">练习</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#i-o">0. 演示：I/O 问题的性能分析</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id7">1. 调查降低响应性的问题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id8">2. 启动新线程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#cp">3. 调整 <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#id9">4. I/O 延迟</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/lab12-kernel-profiling.html#elf">5. 错误的 ELF 文件</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign-collaboration.html">合作</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign-collaboration.html#github-gitlab">1. 使用 Github / Gitlab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign-collaboration.html#id2">2. 从任务的骨架开始</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign-collaboration.html#id3">3. 为每个单独的更改添加提交</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign-collaboration.html#id4">4. 在团队内拆分工作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign-collaboration.html#id5">5. 进行代码审查</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign-collaboration.html#id7">6. 合并工作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign0-kernel-api.html">作业 0——内核 API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign0-kernel-api.html#id1">作业目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign0-kernel-api.html#id2">说明</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign0-kernel-api.html#id3">测试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign0-kernel-api.html#id4">快速开始</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign0-kernel-api.html#id5">提示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign0-kernel-api.html#id6">扣分项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign0-kernel-api.html#id7">提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign0-kernel-api.html#id8">资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign0-kernel-api.html#id9">问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html">作业 1——基于 Kprobe 的跟踪器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id1">作业目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id2">题目描述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id3">实现细节</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id4">测试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id5">快速开始</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id6">提示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id7">扣分项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id8">提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id9">资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign1-kprobe-based-tracer.html#id10">问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign2-driver-uart.html">作业 2——驱动 UART</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id1">作业目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id2">任务描述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign2-driver-uart.html#id3">缓冲区方案</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id4">实现细节</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id5">测试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id6">快速开始</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign2-driver-uart.html#id7">提示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign2-driver-uart.html#id8">扣分规则</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign2-driver-uart.html#id9">提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id10">资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign2-driver-uart.html#id11">问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign3-software-raid.html">作业 3——软件 RAID</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id1">作业目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id2">题目描述</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign3-software-raid.html#id3">重要提示</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id4">实现细节</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id5">测试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id6">快速入门</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign3-software-raid.html#id7">提示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign3-software-raid.html#id8">扣分项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign3-software-raid.html#id9">提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id10">资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign3-software-raid.html#id11">问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign4-transport-protocol.html">作业 4——SO2 传输协议</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id3">作业目标</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id4">任务描述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id5">实现细节</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id6">示例协议实现</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id7">测试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign4-transport-protocol.html#tcpdump">tcpdump</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id8">快速入门</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id9">提示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id10">扣分项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id11">提交作业</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id12">资源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign4-transport-protocol.html#id13">问题</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../so2/assign7-kvm-vmm.html">作业 7——使用 KVM 的 SO2 虚拟机管理器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#i">I. 虚拟机管理器</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#vmm">1. 初始化 VMM</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id1">运行虚拟机</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#real-mode">设置实模式（real mode）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#long-mode">设置长模式（long mode）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id2">运行</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id3">客户机代码</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#simvirtio">SIMVIRTIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id4">控制器队列</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id5">设备结构</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id6">使用骨架</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id7">调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id8">任务</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id9">提交作业</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id10">提示</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id11">扣分项</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id12">参考资料</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../so2/assign7-kvm-vmm.html#id13">太长不看</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">课程</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/intro.html">介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/intro.html#id3">课程目标:</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/intro.html#id4">基本的操作系统名词和概念</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id5">用户与内核的比较</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id7">典型的操作系统架构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id8">单体内核</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id9">微内核</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id11">微内核与单体内核的比较</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id12">地址空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id13">用户和内核共享虚拟地址空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id14">执行上下文</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id15">多任务处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id16">抢占式内核</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id17">可分页的内核内存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id18">内核堆栈</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id19">可移植性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#asmp">非对称多处理（ASMP）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#smp">对称多处理（SMP）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#cpu">CPU 可扩展性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/intro.html#linux">Linux 内核概述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id20">Linux 开发模型</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id21">维护者层次结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id22">Linux 源代码布局</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/intro.html#id23">Linux 内核结构</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#arch">arch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#id24">设备驱动程序</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#id25">进程管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#id26">内存管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#i-o">块 I/O 管理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#id27">虚拟文件系统</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#id28">网络堆栈</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/intro.html#id29">Linux 安全模块</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/syscalls.html">系统调用</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/syscalls.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/syscalls.html#linux">Linux 系统调用实现</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/syscalls.html#id4">系统调用表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/syscalls.html#id5">系统调用参数处理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/syscalls.html#vdso">虚拟动态共享对象 (VDSO)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/syscalls.html#id6">通过系统调用访问用户空间</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/processes.html">进程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#id3">课程目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#id4">进程和线程</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id5">进程资源概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#struct-task-struct"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">task_struct</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#task-struct">检查 task_struct</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id6">测验：查看任务以确定打开的文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id7">线程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id8">克隆系统调用</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id9">命名空间和“容器”</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id10">访问当前进程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#current-x86">测验：current 宏的先前实现（x86）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#id11">上下文切换</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id12">测验：上下文切换</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#id13">阻塞和唤醒任务</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id14">任务状态</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id15">阻塞当前线程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id16">唤醒任务</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#id17">任务抢占</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id18">非抢占式内核</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id19">抢占式内核</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#id20">进程上下文</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id21">内核线程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/processes.html#gdb">使用 gdb 脚本进行内核检查</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/processes.html#id22">测验：内核 gdb 脚本</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/interrupts.html">中断</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/interrupts.html#id3">课堂目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/interrupts.html#id4">什么是中断？</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id5">异常</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id6">测验：中断术语</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/interrupts.html#id7">硬件概念</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id8">可编程中断控制器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#smp">在 SMP 系统中的中断控制器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id9">中断控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id10">中断优先级</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id11">测验：硬件概念</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/interrupts.html#x86">x86 架构上的中断处理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id12">中断描述符表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id13">中断处理程序地址</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id14">中断处理程序的栈</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id15">处理中断请求</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id16">从中断处理程序返回</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id17">检查 x86 中断处理过程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id18">测验：x86 中断处理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/interrupts.html#linux">Linux 中的中断处理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id19">嵌套中断和异常</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id20">中断上下文</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id21">可延迟操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#soft-irq">软中断（Soft IRQ）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id26">网络包泛洪示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#tasklet">任务（tasklet）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id27">工作队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id28">定时器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id31">可延迟操作摘要</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/interrupts.html#id32">测验：Linux 中断处理</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/smp.html">对称多处理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id3">课堂目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id4">基本同步</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#linux">Linux 内核并发源</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id5">原子操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id6">禁用抢占（中断）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id7">自旋锁</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id8">多处理器系统中的缓存一致性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id9">优化的自旋锁</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id10">进程和中断上下文同步</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#mutexes">互斥锁（Mutexes）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#cpu">CPU 独占数据</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#id13">内存顺序和屏障</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/smp.html#read-copy-update-rcu">读-复制-更新（Read Copy Update，RCU）</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/address-space.html">地址空间</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/address-space.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/address-space.html#x86-mmu">x86 MMU</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id4">选择器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id9">段描述符</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#linux">Linux 中的分段</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id10">检查选择器和段</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#x86">x86 分页</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id11">页表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id12">Linux 分页</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#tlb">转译后备缓冲区（TLB）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/address-space.html#id13">Linux 地址空间</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id14">32 位系统的地址空间选项</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id15">线性映射</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id16">高内存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id17">固定映射的线性地址</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id18">临时映射</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/address-space.html#id19">永久映射</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/memory-management.html">内存管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/memory-management.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/memory-management.html#id4">物理内存管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#id5">内存区域</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#id6">非均匀内存访问</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#id7">页面分配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#linux">Linux 的实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#id8">小型分配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#slab">SLAB 架构</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/memory-management.html#id9">虚拟内存管理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/memory-management.html#id10">地址空间描述符</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/memory-management.html#id11">缺页处理</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/fs.html">文件系统管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/fs.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/fs.html#id4">文件系统抽象</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/fs.html#id5">文件系统操作</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id6">挂载文件系统</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id7">打开文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id8">查询文件属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id9">从文件读取数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id10">向文件写入数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id11">关闭文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id12">目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id13">创建文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id14">删除文件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/fs.html#linux">Linux 虚拟文件系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id15">超级块操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#inode">Inode 操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id16">Inode 缓存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id17">目录项缓存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/fs.html#id18">页面缓存</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/debugging.html">调试</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#oops-panic">解码 oops/panic</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#oops">解码 oops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#addr2line">addr2line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#objdump">objdump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#gdb">gdb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#id4">内核崩溃</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#id5">列表调试</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#id6">内存调试</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#slab">SLAB 调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#debug-pagealloc">DEBUG_PAGEALLOC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#kasan">KASan</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/debugging.html#kasan-vs-debug-pagealloc">KASan vs DEBUG_PAGEALLOC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../lectures/debugging.html#kasan-vs-slub-debug">KASan vs SLUB_DEBUG</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/debugging.html#kmemleak">Kmemleak</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#lockdep">Lockdep 检查器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#perf">perf</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/debugging.html#id7">其他工具</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/networking.html">网络管理</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id4">网络管理概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#sockets">Sockets 实现概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id5">Sockets 系列和协议</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/networking.html#udp">示例：UDP 发送</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id6">网络处理阶段</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id7">数据包路由</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/networking.html#id8">路由表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/networking.html#id9">路由策略数据库</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/networking.html#id10">路由表处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/networking.html#id11">转发信息数据库</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#netfilter">Netfilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#skb-sk-buff">网络数据包/skb（结构 sk_buff）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id12">网络设备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/networking.html#id13">硬件和软件加速技术</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/arch.html">体系结构层</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/arch.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/arch.html#id4">体系结构层概述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#boot">引导（boot）过程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id5">引导过程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id6">内存设置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#mmu">MMU 管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id7">线程管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id8">时间管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id9">中断和异常管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id10">系统调用</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id11">平台驱动程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/arch.html#id12">机器特定代码</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/arch.html#id13">引导过程概述</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../lectures/virt.html">虚拟化</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#id3">课程目标：</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#emulation">模拟（emulation）基础知识</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#virtualization">虚拟化（virtualization）基础知识</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#id4">经典虚拟化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#id5">软件虚拟化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#mmu">MMU 虚拟化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/virt.html#id6">影子页表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/virt.html#id7">延迟影子同步</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#i-o-emulation">I/O 仿真（emulation）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#id8">部分虚拟化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#intel-vt-x">Intel VT-x</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/virt.html#id9">虚拟机控制结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/virt.html#id10">虚拟机进入和退出</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/virt.html#id11">虚拟机执行控制字段</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#id12">扩展页表</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../lectures/virt.html#vpid">VPID</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#i-o">I/O 虚拟化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#qemu">qemu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#kvm">KVM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#hypervisor">类型 1 和类型 2 的 Hypervisor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lectures/virt.html#xen">Xen</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">实验</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="infrastructure.html">基础设施</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">介绍</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">关键词</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">关于本实验</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">参考资料</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">源代码导航</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cscope">cscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clangd">clangd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kscope">Kscope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lxr-cross-reference">LXR Cross-Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sourceweb">SourceWeb</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">内核调试</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gdb-linux">gdb（Linux）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">获取堆栈跟踪</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">文档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">备注</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">启动虚拟机</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">添加和使用虚拟磁盘</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gdb-qemu">GDB 和 QEMU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gdb">4. GDB 探索</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18">5. Cscope 探索</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="kernel_modules.html">内核模块</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id3">内核模块概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id4">内核模块示例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id5">编译内核模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id6">加载/卸载内核模块</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id7">内核模块调试</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#objdump">objdump</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#addr2line">addr2line</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#minicom">minicom</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#netconsole">netconsole</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#printk">Printk 调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id8">动态调试</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kernel_modules.html#id9">Dyndbg 选项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#kdb">KDB：内核调试器</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id10">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id11">0. 引言</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id12">1. 内核模块</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id13">2. Printk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id14">3. 错误</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id15">4. 子模块</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id16">5. 内核 oops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id17">6. 模块参数</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id19">7. 进程信息</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#extra-exercises">Extra Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_modules.html#id20">额外练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id21">1. KDB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#ps">2. PS模块</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id22">3. 内存信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id23">4. 动态调试</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_modules.html#id24">5. 初始化期间的动态调试</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="kernel_api.html">内核 API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#id1">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#id2">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#id3">访问内存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#id4">执行上下文</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#id5">锁定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#preemptivity">可抢占性（preemptivity）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#linux-api">Linux 内核 API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id6">表示错误的约定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id7">字符串处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#printk">printk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id8">内存分配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id9">列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id10">自旋锁</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#mutex">互斥锁（Mutex）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#atomic-variables">原子变量</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="kernel_api.html#id12">原子变量的使用</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id13">原子位操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_api.html#id14">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id15">0. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#linux">1. Linux 内核中的内存分配</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id16">2. 在原子上下文中睡眠</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id17">3. 使用内核内存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id18">4. 使用内核列表</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id19">5. 使用内核列表进行进程处理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id20">6. 同步列表工作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_api.html#id21">7. 在我们的列表模块中测试模块调用</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="device_drivers.html">字符设备驱动程序</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id3">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id4">主设备号和次设备号</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id5">字符设备的数据结构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#struct-file-operations"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">file_operations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#inode-file"><code class="docutils literal notranslate"><span class="pre">inode</span></code> 和 <code class="docutils literal notranslate"><span class="pre">file</span></code> 结构</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id6">实现操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id7">字符设备的注册和注销</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#access-to-process-address-space">访问进程地址空间</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id9">打开和释放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id12">读取和写入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#ioctl">ioctl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id14">等待队列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id15">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id16">0. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id17">1. 注册/注销</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id18">2. 注册一个已注册的主设备号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id19">3. 打开和关闭</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id20">4. 访问限制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id21">5. 读操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id22">6. 写操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id23">7. ioctl 操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="device_drivers.html#id24">额外练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id25">带消息的 ioctl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#id26">使用等待队列的 ioctl</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_drivers.html#o-nonblock">O_NONBLOCK 实现</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interrupts.html">I/O 访问和中断</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id1">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id2">背景信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id3">访问硬件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id4">请求访问 I/O 端口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id5">访问 I/O 端口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id6">5. 从用户空间访问 I/O 端口</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id7">中断处理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id8">请求中断</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id9">中断处理程序的实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id10">锁定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id13">中断统计</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id14">进一步阅读</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id15">串口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id17">并行端口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id20">键盘控制器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#linux">Linux 设备驱动程序</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id22">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id23">0. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id26">键盘驱动程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id27">1. 请求 I/O 端口</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id28">2. 中断处理例程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#ascii">3. 将 ASCII 键存储到缓冲区</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="interrupts.html#id29">读取数据寄存器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="interrupts.html#id30">解释扫描码</a></li>
+<li class="toctree-l4"><a class="reference internal" href="interrupts.html#id32">将字符存储到缓冲区</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id33">4. 读取缓冲区</a></li>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#id34">5. 重置缓冲区</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="interrupts.html#id35">额外练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="interrupts.html#kfifo">1. kfifo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="deferred_work.html">延迟工作</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#id3">背景信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#softirqs">软中断（Softirqs）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#tasklet">tasklet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#timer">定时器（Timer）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#locking">锁定（Locking）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#id6">工作队列</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#id7">内核线程</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#id8">进一步阅读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deferred_work.html#id14">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id15">0. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id16">1. 定时器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id17">2. 周期性定时器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#ioctl">3. 使用 ioctl 控制定时器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id18">4. 阻塞操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id19">5. 工作队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id20">6. 内核线程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="deferred_work.html#id21">7. 定时器和进程之间共享的缓冲区</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="block_device_drivers.html">块设备驱动程序</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id3">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#i-o">注册块 I/O 设备</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id4">注册磁盘</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#struct-gendisk"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">gendisk</span></code> 结构体</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#struct-block-device-operations"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">block_device_operations</span></code> 结构体</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id5">请求队列——多队列块层</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id7">软件分段队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id8">硬件调度队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id9">标签集</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id10">创建和删除请求队列</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id11">用于处理请求队列的有用函数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id12">块设备的请求</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id13">创建请求</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id14">处理请求</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#struct-bio"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id15">创建 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id16">提交 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#bio-completion">等待 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构的完成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id18">初始化 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#bio-content">如何使用 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构的内容</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id20">释放 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id21">在 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 级别设置请求队列</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id22">进一步阅读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_device_drivers.html#id26">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id27">0. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id28">1. 块设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id29">2. 磁盘注册</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#ram">3. RAM 磁盘</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id33">4. 从磁盘读取数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id34">5. 将数据写入磁盘</a></li>
+<li class="toctree-l3"><a class="reference internal" href="block_device_drivers.html#id35">6. 在 <code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">bio</span></code> 级别处理请求队列中的请求</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="filesystems_part1.html">文件系统驱动程序（第一部分）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#vfs">虚拟文件系统（VFS）</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id3">常见的文件系统模型</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#id4">超级块</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id5">本地化：</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#inode">inode</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id6">本地化：</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#file">file</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id7">本地化：</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#id8">目录项</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id9">注册和注销文件系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#mount-kill-sb">mount 和 kill_sb 函数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id10">VFS 中的超级块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#superblocksection">超级块操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#fill-super"><code class="xref c c-func docutils literal notranslate"><span class="pre">fill_super()</span></code> 函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#buffercachesection">缓冲区缓存</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id13">函数和有用的宏</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id14">进一步阅读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part1.html#id20">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#myfs">myfs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id21">1. 注册和注销 myfs 文件系统</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id22">2. 完成 myfs 的超级块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id23">3. 初始化 myfs 根索引节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id24">4. 测试 myfs 的挂载和卸载</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part1.html#minfs">minfs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id27">1. 注册和注销 minfs 文件系统</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id28">2. 完善 minfs 超级块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id29">3. 创建和销毁 minfs 索引节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id30">4. 初始化 minfs 根索引节点</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part1.html#id31">5. minfs 挂载和卸载的测试</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="filesystems_part2.html">文件系统驱动程序（第二部分）</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#inode">Inode</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id3">inode 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id4">Inode 操作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id5">获取 inode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id6">超级块操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#inode-operations">inode_operations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#file">file 结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#fileinodes">常规文件索引节点</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#fileoperations">常规文件索引节点操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#addressspaceoperations">地址空间操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#dentry">Dentry 结构体</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id12">Dentry 操作</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#directoryinodes">目录索引节点操作</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id14">创建索引节点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id15">创建目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id16">创建链接</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id17">创建符号链接</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id18">删除链接</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id19">删除目录</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id20">在目录中搜索索引节点</a></li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#id21">遍历目录中的条目</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#bitmapoperations">位图操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#id23">进一步阅读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filesystems_part2.html#id29">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#myfs">myfs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id30">1. 目录操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id32">2. 文件操作</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="filesystems_part2.html#minfs">minfs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id34">1. 迭代操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id36">2. 查找操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="filesystems_part2.html#id38">3. 创建操作</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="networking.html">网络</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#id3">概述</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#id4">用户空间中的网络编程</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#linux">Linux 网络编程</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#struct-socket"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">socket</span></code> 结构</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="networking.html#socket">对 socket 结构的操作</a></li>
+<li class="toctree-l4"><a class="reference internal" href="networking.html#id8"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">socket</span></code> 字段</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#struct-sock"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">sock</span></code> 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#struct-sk-buff"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">sk_buff</span></code> 结构体</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#conversions">转换</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#netfilter">netfilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#netcat">netcat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#id19">进一步阅读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="networking.html#id24">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#id25">1. 在内核空间中显示数据包</a></li>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#id27">2. 按目标地址进行过滤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#tcp-socket">3. 监听 TCP socket</a></li>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#id28">4. 在内核空间接受连接</a></li>
+<li class="toctree-l3"><a class="reference internal" href="networking.html#id29">5. UDP 套接字发送方</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="arm_kernel_development.html">ARM 内核开发</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#id1">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#id2">片上系统</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#id4">板级支持软件包</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#id5">工具链</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#arm-linux">编译 ARM 版 Linux 内核</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#linux">Linux 内核镜像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#rootfs">Rootfs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#id6">设备树</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#qemu">Qemu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm_kernel_development.html#id7">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#id8">0. 简介</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#id9">1. 启动</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#cpu">2. CPU 信息</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#i-o">3. I/O 内存</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#hello-world">4. Hello World</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arm_kernel_development.html#id10">5. 简单设备</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="memory_mapping.html">内存映射</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="memory_mapping.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_mapping.html#id3">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_mapping.html#id4">用于内存映射的结构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#struct-page"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">page</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#struct-vm-area-struct"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">vm_area_struct</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#struct-mm-struct"><code class="xref c c-type docutils literal notranslate"><span class="pre">struct</span> <span class="pre">mm_struct</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="memory_mapping.html#id5">设备驱动程序的内存映射</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_mapping.html#id6">进一步阅读</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory_mapping.html#id9">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#id10">1. 将连续的物理内存映射到用户空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#id11">2. 将非连续的物理内存映射到用户空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#id12">3. 在映射内存中进行读写操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="memory_mapping.html#procfs">4. 在 procfs 中显示内存映射</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="device_model.html">Linux 设备模型</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="device_model.html#id1">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_model.html#sysfs">sysfs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_model.html#id2">Linux 设备中的基本结构</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#kobject">kobject 结构</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id3">总线</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id4">设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id5">驱动程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id6">类</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id7">热插拔</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="device_model.html#id8">即插即用</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#pnp">PNP 总线</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id9">PNP 操作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id10">添加驱动程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id11">移除驱动程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id12">添加新设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id13">移除设备</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="device_model.html#id14">练习</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id15">0. 引言</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id16">1. 总线实现</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#id17">2. 添加类型和版本设备属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#del-add">3. 添加 del 和 add 总线属性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#bex">4. 注册 bex 杂项驱动程序</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#bex-misc-probe">5. 在 bex_misc probe 函数中注册杂项设备</a></li>
+<li class="toctree-l3"><a class="reference internal" href="device_model.html#uevent">6. 监视 uevent 通知</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="kernel_profiling.html">内核分析</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="kernel_profiling.html#id2">实验目标</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_profiling.html#id3">概述</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_profiling.html#id4">分析工具</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#perf">perf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#ps">ps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#time">time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#top">top</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_profiling.html#id5">性能分析方法论</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_profiling.html#id6">练习</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kernel_profiling.html#i-o">0. 演示：I/O 问题的性能分析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#id8">1. 调查降低响应性的问题</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#id9">2. 启动新线程</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#cp">3. 调整 <code class="docutils literal notranslate"><span class="pre">cp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#id10">4. I/O 延迟</a></li>
+<li class="toctree-l3"><a class="reference internal" href="kernel_profiling.html#elf">5. 错误的 ELF 文件</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">有用信息</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../info/vm.html">推荐配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../info/vm.html#id2">虚拟机配置</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../info/vm.html#id3">启动虚拟机</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../info/vm.html#vm-interaction-link">连接到虚拟机</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../info/extra-vm.html">自定义虚拟机配置</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../info/extra-vm.html#ssh">通过 SSH 连接到虚拟机</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../info/extra-vm.html#debugger">将调试器（debugger）连接到虚拟机内核</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../info/extra-vm.html#id2">重建内核镜像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../info/extra-vm.html#docker">使用 Docker 容器</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../info/contributing.html">向 Linux 内核实验项目做贡献</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../info/contributing.html#id1">仓库结构</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../info/contributing.html#id3">构建文档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../info/contributing.html#id4">做出贡献</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../info/contributing.html#fork">Fork 仓库</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../info/contributing.html#id5">创建拉取请求</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../info/contributing.html#id6">修改拉取请求</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../info/chinese-localization-info.html">中文翻译介绍</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Linux 内核实验中文教程</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">介绍</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>介绍<a class="headerlink" href="#id1" title="链接到此标题。"></a></h1>
+<section id="id2">
+<h2>实验目标<a class="headerlink" href="#id2" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>介绍操作系统 2 实验的规则和目标</p></li>
+<li><p>介绍实验文档</p></li>
+<li><p>介绍 Linux 内核及相关资源</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>关键词<a class="headerlink" href="#id3" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>内核，内核编程</p></li>
+<li><p>Linux，标准版（vanilla），<a class="reference external" href="http://www.kernel.org">http://www.kernel.org</a></p></li>
+<li><p>cscope，LXR</p></li>
+<li><p>gdb，/proc/kcore，addr2line，dump_stack</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>关于本实验<a class="headerlink" href="#id4" title="链接到此标题。"></a></h2>
+<p>操作系统 2 实验是内核编程和驱动程序开发实验。本实验的目标是：</p>
+<ul class="simple">
+<li><p>加深课程中介绍的概念</p></li>
+<li><p>展示内核编程接口（内核 API）</p></li>
+<li><p>获取在独立的环境中记录、开发和调试的技能</p></li>
+<li><p>获取驱动程序开发的知识和技能</p></li>
+</ul>
+<p>每个实验将呈现一组特定问题的概念、应用和命令。实验将以演示开始（每个实验都会有一组幻灯片）（15 分钟），其余时间将用于实验练习（80 分钟）。</p>
+<p>为了获得最佳的实验效果，我们建议你阅读相关幻灯片。要完全理解实验，我们建议你查阅实验技术支持材料。如果需要深入学习，你可以使用辅助文档。</p>
+</section>
+<section id="id5">
+<h2>参考资料<a class="headerlink" href="#id5" title="链接到此标题。"></a></h2>
+<ul class="simple">
+<li><p>Linux</p>
+<ul>
+<li><p><a class="reference external" href="http://www.amazon.com/Linux-Kernel-Development-Robert-Love/dp/0672329468/">Linux 内核开发（第 3 版）</a></p></li>
+<li><p><a class="reference external" href="http://free-electrons.com/doc/books/ldd3.pdf">Linux 设备驱动（第 3 版）</a></p></li>
+<li><p><a class="reference external" href="http://www.amazon.com/Essential-Device-Drivers-Sreekrishnan-Venkateswaran/dp/0132396556">精通 Linux 设备驱动程序</a></p></li>
+</ul>
+</li>
+<li><p>通用</p>
+<ul>
+<li><p><a class="reference external" href="http://cursuri.cs.pub.ro/cgi-bin/mailman/listinfo/pso">邮件列表</a> (<a class="reference external" href="http://blog.gmane.org/gmane.education.region.romania.operating-systems-design">检索邮件列表</a>)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h2>源代码导航<a class="headerlink" href="#id6" title="链接到此标题。"></a></h2>
+<section id="cscope">
+<span id="cscope-intro"></span><h3>cscope<a class="headerlink" href="#cscope" title="链接到此标题。"></a></h3>
+<p><a class="reference external" href="http://cscope.sourceforge.net/">Cscope</a> 是一个用于高效导航 C 源代码的工具。要使用它，你必须从现有的源代码生成 cscope 数据库。在 Linux 树中，执行命令 <strong class="command">make ARCH=x86 cscope</strong> 就足够了。尽管不是必须通过 ARCH 变量指定架构，但建议这样做；否则，一些依赖于特定架构的函数会在数据库中出现多次。</p>
+<p>你可以使用命令 <strong class="command">make ARCH=x86 COMPILED_SOURCE=1 cscope</strong> 来构建 cscope 数据库。这样，cscope 数据库中只会包含在编译过程中使用过的符号（symbol），从而在搜索符号时可以获得更好的性能。</p>
+<p>Cscope 也可以作为独立工具使用，但与编辑器结合使用会更加有用。要在 <strong class="command">vim</strong> 中使用 cscope，你需要安装这两个软件包，并在文件 <code class="file docutils literal notranslate"><span class="pre">.vimrc</span></code> 中添加以下几行（实验中的机器已经进行了配置）：</p>
+<div class="highlight-vim notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="k">has</span><span class="p">(</span><span class="s2">"cscope"</span><span class="p">)</span>
+<span class="c">        " Look for a 'cscope.out' file starting from the current directory,</span>
+<span class="c">        " going up to the root directory.</span>
+        <span class="k">let</span> s:dirs <span class="p">=</span> <span class="k">split</span><span class="p">(</span><span class="k">getcwd</span><span class="p">(),</span> <span class="s2">"/"</span><span class="p">)</span>
+        <span class="k">while</span> s:dirs <span class="p">!=</span> []
+                <span class="k">let</span> s:<span class="nb">path</span> <span class="p">=</span> <span class="s2">"/"</span> . <span class="k">join</span><span class="p">(</span>s:dirs<span class="p">,</span> <span class="s2">"/"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="p">(</span><span class="k">filereadable</span><span class="p">(</span>s:<span class="nb">path</span> . <span class="s2">"/cscope.out"</span><span class="p">))</span>
+                        <span class="k">execute</span> <span class="s2">"cs add "</span> . s:<span class="nb">path</span> . <span class="s2">"/cscope.out "</span> . s:<span class="nb">path</span> . <span class="s2">" -v"</span>
+                        <span class="k">break</span>
+                <span class="k">endif</span>
+                <span class="k">let</span> s:dirs <span class="p">=</span> s:dirs[:<span class="m">-2</span>]
+        <span class="k">endwhile</span>
+
+        <span class="k">set</span> <span class="nb">csto</span><span class="p">=</span><span class="m">0</span>  <span class="c">" Use cscope first, then ctags</span>
+        <span class="k">set</span> <span class="k">cst</span>     <span class="c">" Only search cscope</span>
+        <span class="k">set</span> <span class="nb">csverb</span>  <span class="c">" Make cs verbose</span>
+
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`s :<span class="k">cs</span> find s `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cword&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`<span class="k">g</span> :<span class="k">cs</span> find <span class="k">g</span> `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cword&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`c :<span class="k">cs</span> find c `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cword&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`<span class="k">t</span> :<span class="k">cs</span> find <span class="k">t</span> `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cword&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`<span class="k">e</span> :<span class="k">cs</span> find <span class="k">e</span> `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cword&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`<span class="k">f</span> :<span class="k">cs</span> find <span class="k">f</span> `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cfile&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`<span class="k">i</span> :<span class="k">cs</span> find <span class="k">i</span> ^`<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cfile&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>`$`<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> `<span class="p">&lt;</span>C<span class="p">-</span>\<span class="p">&gt;</span>`d :<span class="k">cs</span> find d `<span class="p">&lt;</span>C<span class="p">-</span>R<span class="p">&gt;</span>`<span class="p">=</span><span class="k">expand</span><span class="p">(</span><span class="s2">"`&lt;cword&gt;`"</span><span class="p">)</span>`<span class="p">&lt;</span>CR<span class="p">&gt;</span>``<span class="p">&lt;</span>CR<span class="p">&gt;</span>`
+        <span class="k">nmap</span> <span class="p">&lt;</span>F6<span class="p">&gt;</span> :cnext <span class="p">&lt;</span>CR<span class="p">&gt;</span>
+        <span class="k">nmap</span> <span class="p">&lt;</span>F5<span class="p">&gt;</span> :cprev <span class="p">&lt;</span>CR<span class="p">&gt;</span>
+
+<span class="c">        " Open a quickfix window for the following queries.</span>
+        <span class="k">set</span> <span class="nb">cscopequickfix</span><span class="p">=</span>s<span class="p">-,</span>c<span class="p">-,</span>d<span class="p">-,</span><span class="k">i</span><span class="p">-,</span><span class="k">t</span><span class="p">-,</span><span class="k">e</span><span class="p">-,</span><span class="k">g</span><span class="p">-</span>
+<span class="k">endif</span>
+</pre></div>
+</div>
+<p>该脚本会在当前目录或父目录中搜索名为 <code class="file docutils literal notranslate"><span class="pre">cscope.out</span></code> 的文件。如果 <strong class="command">vim</strong> 找到该文件，你可以使用快捷键 <code class="code docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">]</span></code> 或 <code class="code docutils literal notranslate"><span class="pre">Ctrl+g</span></code> (按下 control-\ 然后按 g) 直接跳转到光标所在单词的定义（函数、变量、结构等）。类似地，你可以使用 <code class="code docutils literal notranslate"><span class="pre">Ctrl+s</span></code> 前往光标所在单词的使用位置。</p>
+<p>你可以从以下网址获取启用了 cscope 的 <code class="file docutils literal notranslate"><span class="pre">.vimrc</span></code> 文件（还包含其他好用的东西）：<a class="reference external" href="https://github.com/ddvlad/cfg/blob/master/_vimrc">https://github.com/ddvlad/cfg/blob/master/_vimrc</a>。以下指南基于该文件，同时也展示了具有相同效果的基本 <strong class="command">vim</strong> 命令。</p>
+<p>如果有多个结果（通常会有），你可以使用 <code class="code docutils literal notranslate"><span class="pre">F6</span></code> 和 <code class="code docutils literal notranslate"><span class="pre">F5</span></code> （<code class="code docutils literal notranslate"><span class="pre">:ccnext</span></code> 和 <code class="code docutils literal notranslate"><span class="pre">:cprev</span></code>）在它们之间切换。你还可以使用命令 <code class="code docutils literal notranslate"><span class="pre">:copen</span></code> 打开一个新的面板来显示结果。要关闭面板，可以使用 <code class="code docutils literal notranslate"><span class="pre">:cclose</span></code> 命令。</p>
+<p>要返回到先前的位置，可以使用 <code class="code docutils literal notranslate"><span class="pre">Ctrl+o</span></code> (是字母 o，不是零)。该命令可以多次使用，即使 cscope 更改了你当前正在编辑的文件也有效。</p>
+<p>要在 <strong class="command">vim</strong> 启动时直接跳转到符号定义，可以使用 <code class="code docutils literal notranslate"><span class="pre">vim</span> <span class="pre">-t</span> <span class="pre">&lt;symbol_name&gt;</span></code> (例如 <code class="code docutils literal notranslate"><span class="pre">vim</span> <span class="pre">-t</span> <span class="pre">task_struct</span></code>)。如果你已经启动了 <strong class="command">vim</strong> 并想按名称搜索符号，可以使用 <code class="code docutils literal notranslate"><span class="pre">cs</span> <span class="pre">find</span> <span class="pre">g</span> <span class="pre">&lt;symbol_name&gt;</span></code> (例如 <code class="code docutils literal notranslate"><span class="pre">cs</span> <span class="pre">find</span> <span class="pre">g</span> <span class="pre">task_struct</span></code>)。</p>
+<p>如果你找到了多个结果，并且用 <code class="code docutils literal notranslate"><span class="pre">:copen</span></code> 命令打开了一个显示所有匹配项的面板，如果你想在面板中找到某种结构类型的符号，建议你用 <code class="code docutils literal notranslate"><span class="pre">/</span></code> ——斜杠命令在面板中搜索字符 <code class="code docutils literal notranslate"><span class="pre">{</span></code> (左花括号)。</p>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>你可以使用命令 <strong class="command">:cs help</strong> 获取所有 <strong class="command">cscope</strong> 命令的摘要。</p>
+<p>若要了解更多信息，请使用 <strong class="command">vim</strong> 内置的帮助命令：<strong class="command">:h cscope</strong> 或 <strong class="command">:h copen</strong>。</p>
+</div>
+<p>如果你使用 <strong class="command">emacs</strong>，请安装 <strong class="command">xcscope-el</strong> 包，并在 <code class="file docutils literal notranslate"><span class="pre">~/.emacs</span></code> 文件中添加以下行。</p>
+<div class="highlight-vim notranslate"><div class="highlight"><pre><span></span><span class="p">(</span>require ‘xcscope<span class="p">)</span>
+<span class="p">(</span><span class="k">cscope</span><span class="p">-</span>setup<span class="p">)</span>
+</pre></div>
+</div>
+<p>这些命令将自动为 C 和 C++ 模式激活 cscope。<code class="code docutils literal notranslate"><span class="pre">C-s</span> <span class="pre">s</span></code> 是按键绑定前缀，<code class="code docutils literal notranslate"><span class="pre">C-s</span> <span class="pre">s</span> <span class="pre">s</span></code> 用于搜索符号（如果光标位置在单词上，调用它时将使用该位置的单词）。有关详细信息，请查看 <cite>https://github.com/dkogan/xcscope.el</cite>。</p>
+</section>
+<section id="clangd">
+<h3>clangd<a class="headerlink" href="#clangd" title="链接到此标题。"></a></h3>
+<p><a class="reference external" href="https://clangd.llvm.org/">Clangd</a> 是一个语言服务器，提供了一些用于浏览 C 和 C++ 代码的工具。<a class="reference external" href="https://microsoft.github.io/language-server-protocol/">语言服务器协议</a> 利用语义全项目分析，实现了诸如跳转到定义、查找引用、悬停提示、代码补全等功能。</p>
+<p>Clangd 需要一个编译数据库来理解内核源代码。可以通过以下方式生成编译数据库：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>defconfig
+make
+scripts/clang-tools/gen_compile_commands.py
+</pre></div>
+</div>
+<p>LSP 客户端：</p>
+<ul class="simple">
+<li><p>Vim/Neovim（ <a class="reference external" href="https://github.com/neoclide/coc.nvim">coc.nvim</a>、 <a class="reference external" href="https://github.com/neovim/nvim-lspconfig">nvim-lsp</a>、 <a class="reference external" href="https://github.com/natebosch/vim-lsc">vim-lsc</a> 以及 <a class="reference external" href="https://github.com/prabirshrestha/vim-lsp">vim-lsp</a> ）</p></li>
+<li><p>Emacs（ <a class="reference external" href="https://github.com/emacs-lsp/lsp-mode">lsp-mode</a> ）</p></li>
+<li><p>VSCode（ <a class="reference external" href="https://marketplace.visualstudio.com/items?itemName=llvm-vs-code-extensions.vscode-clangd">clangd extension</a> ）</p></li>
+</ul>
+</section>
+<section id="kscope">
+<h3>Kscope<a class="headerlink" href="#kscope" title="链接到此标题。"></a></h3>
+<p>如果想要更简单的界面的话，可以尝试 Kscope。<a class="reference external" href="http://sourceforge.net/projects/kscope/">Kscope</a> 是一个使用 QT 的 cscope 前端。它轻便、快速、易用。它支持使用正则表达式、调用图等方式进行搜索。Kscope 已经停止维护了。</p>
+<p>还有一个适用于 Qt4 和 KDE 4 的 <a class="reference external" href="https///opendesktop.org/content/show.php/Kscope4?content=156987">移植版本</a> ，其保留了与文本编辑器 Kate 的集成，并且比 SourceForge 上的最新版本更易于使用。</p>
+</section>
+<section id="lxr-cross-reference">
+<h3>LXR Cross-Reference<a class="headerlink" href="#lxr-cross-reference" title="链接到此标题。"></a></h3>
+<p>LXR（LXR Cross-Reference）是一种工具，允许使用 Web 界面来索引和引用程序源代码中的符号。Web 界面显示了符号在文件中定义或使用的位置的链接。LXR 的开发网站是 <a class="reference external" href="http://sourceforge.net/projects/lxr">http://sourceforge.net/projects/lxr</a>。类似的工具有 <a class="reference external" href="http://oracle.github.io/opengrok/">OpenGrok</a> 和 <a class="reference external" href="http://en.wikipedia.org/wiki/Gonzui">Gonzui</a>。</p>
+<p>尽管 LXR 最初是用于 Linux 内核源代码的，但也用于 <a class="reference external" href="http://lxr.mozilla.org/">Mozilla</a>、 <a class="reference external" href="http://apache.wirebrain.de/lxr/">Apache HTTP 服务器</a> 和 <a class="reference external" href="http://lxr.linux.no/freebsd/source">FreeBSD</a> 的源代码。</p>
+<p>有许多网站使用 LXR 来进行 Linux 内核源代码的交叉引用，主要网站是 <a class="reference external" href="http://lxr.linux.no/linux/">开发原址</a>，然而该网站已不再运作。你可以使用 <a class="reference external" href="https://elixir.bootlin.com/">https://elixir.bootlin.com/</a>。</p>
+<p>LXR 允许在任意文本或文件名上搜索标识符（符号）。它提供的主要特点和优势是可以轻松地找到任何全局标识符的声明。这样，它便于快速访问函数声明、变量、宏定义，以及轻松地浏览代码。此外，它还能够检测当变量或函数发生变化时，哪些代码区域会受到影响，这对于开发和调试阶段是一个真正的优势。</p>
+</section>
+<section id="sourceweb">
+<h3>SourceWeb<a class="headerlink" href="#sourceweb" title="链接到此标题。"></a></h3>
+<p><a class="reference external" href="http://rprichard.github.io/sourceweb/">SourceWeb</a> 是一个用于 C 和 C++ 的源代码索引器。它使用 Clang 编译器提供的 <a class="reference external" href="http://clang.llvm.org/docs/IntroductionToTheClangAST.html">框架</a> 来索引代码。</p>
+<p>cscope 和 SourceWeb 之间的主要区别在于，SourceWeb 在某种程度上是一个编译器插件。SourceWeb 不会索引所有的代码，而只会索引实际被编译器编译的代码。这样的话，一些问题就没有了，例如在多个位置定义的函数变体中的的哪个被使用的歧义。这也意味着索引需要更多的时间，因为编译后的文件必须再次通过索引器生成引用。</p>
+<p>使用示例：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>oldconfig
+sw-btrace<span class="w"> </span>make<span class="w"> </span>-j4
+sw-btrace-to-compile-db
+sw-clang-indexer<span class="w"> </span>--index-project
+sourceweb<span class="w"> </span>index
+</pre></div>
+</div>
+<p><code class="file docutils literal notranslate"><span class="pre">sw-btrace</span></code> 是一个添加 <code class="file docutils literal notranslate"><span class="pre">libsw-btrace.so</span></code> 库到 <code class="code docutils literal notranslate"><span class="pre">LD_PRELOAD</span></code> 的脚本。这样，该库将被 <code class="code docutils literal notranslate"><span class="pre">make</span></code> 启动的每个进程（基本上是编译器）加载， 注册用于启动进程的命令，并生成一个名为 <code class="file docutils literal notranslate"><span class="pre">btrace.log</span></code> 的文件。然后，<code class="code docutils literal notranslate"><span class="pre">sw-btrace-to-compile-db</span></code> 使用该文件将其转换为 clang 定义的格式： <a class="reference external" href="http://clang.llvm.org/docs/JSONCompilationDatabase.html">JSON Compilation Database</a> 。 然后上述步骤生成的 JSON 编译数据库由索引器使用，索引器通过已编译的源文件再进行一次遍历，生成 GUI 使用的索引。</p>
+<p>建议：不要对正在使用的源代码进行索引，而是使用其副本，因为 SourceWeb 目前没有单独重新生成单个文件的索引的功能，你将不得不重新生成完整的索引。</p>
+</section>
+</section>
+<section id="id7">
+<h2>内核调试<a class="headerlink" href="#id7" title="链接到此标题。"></a></h2>
+<p>与调试程序相比，调试内核更加困难，因为操作系统没有提供支持。这就是为什么通常使用两台通过串行接口相互连接的计算机进行此过程。</p>
+<section id="gdb-linux">
+<span id="gdb-intro"></span><h3>gdb（Linux）<a class="headerlink" href="#gdb-linux" title="链接到此标题。"></a></h3>
+<p>在 Linux 上，一种更简单但也具有许多缺点的调试方法是使用 <a class="reference external" href="http://www.gnu.org/software/gdb/">gdb</a> 进行本地调试，其中涉及到未压缩的内核镜像 (<code class="file docutils literal notranslate"><span class="pre">vmlinux</span></code>) 和文件：<code class="file docutils literal notranslate"><span class="pre">/proc/kcore</span></code> (实时内核镜像)。这种方法通常用于检查内核并在其运行时检测特定的不一致性。特别是如果内核是使用 <code class="code docutils literal notranslate"><span class="pre">-g</span></code> 选项编译的（该选项会保留调试信息）这种方法就非常有用。但是，这种方法无法使用一些常用的调试技术，例如数据修改的断点。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>因为 <code class="file docutils literal notranslate"><span class="pre">/proc</span></code> 是一个虚拟文件系统，<code class="file docutils literal notranslate"><span class="pre">/proc/kcore</span></code> 在磁盘上并不存在。当程序尝试访问 <code class="file docutils literal notranslate"><span class="pre">/proc/kcore</span></code> 时，内核会即时生成它。它用于调试目的。</p>
+<p>根据 <strong class="command">man proc</strong> 的说明：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/proc/kcore
+此文件代表系统的物理内存，并以 ELF 核心文件格式存储。借助这个伪文件（pseudo-file）和未剥离（unstripped）的内核（/usr/src/linux/vmlinux）二进制文件，可以使用 GDB 来检查任何内核数据结构的当前状态。
+</pre></div>
+</div>
+</div>
+<p>未压缩的内核镜像提供关于其中所包含的数据结构和符号的信息。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>student@eg106$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/src/linux
+student@eg106$<span class="w"> </span>file<span class="w"> </span>vmlinux
+vmlinux:<span class="w"> </span>ELF<span class="w"> </span><span class="m">32</span>-bit<span class="w"> </span>LSB<span class="w"> </span>executable,<span class="w"> </span>Intel<span class="w"> </span><span class="m">80386</span>,<span class="w"> </span>...
+student@eg106$<span class="w"> </span>nm<span class="w"> </span>vmlinux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>sys_call_table
+c02e535c<span class="w"> </span>R<span class="w"> </span>sys_call_table
+student@eg106$<span class="w"> </span>cat<span class="w"> </span>System.map<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>sys_call_table
+c02e535c<span class="w"> </span>R<span class="w"> </span>sys_call_table
+</pre></div>
+</div>
+<p><strong class="command">nm</strong> 程序用于显示对象或可执行文件中的符号。在我们的例子中，<code class="file docutils literal notranslate"><span class="pre">vmlinux</span></code> 是一个 ELF 文件。或者，我们可以使用文件 <code class="file docutils literal notranslate"><span class="pre">System.map</span></code> 来查看内核中的符号信息。</p>
+<p>然后，我们使用 <strong class="command">gdb</strong> 来使用未压缩的内核镜像检查这些符号。一个简单的 <strong class="command">gdb</strong> 会话如下所示：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>student@eg106$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/src/linux
+stduent@eg106$<span class="w"> </span>gdb<span class="w"> </span>--quiet<span class="w"> </span>vmlinux
+Using<span class="w"> </span>host<span class="w"> </span>libthread_db<span class="w"> </span>library<span class="w"> </span><span class="s2">"/lib/tls/libthread_db.so.1"</span>.
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/x<span class="w"> </span>0xc02e535c
+0xc02e535c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table&gt;<span class="sb">`</span>:<span class="w">    </span>0xc011bc58
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/16<span class="w"> </span>0xc02e535c
+0xc02e535c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table&gt;<span class="sb">`</span>:<span class="w">    </span>0xc011bc58<span class="w">      </span>0xc011482a<span class="w">      </span>0xc01013d3<span class="w">     </span>0xc014363d
+0xc02e536c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+16&gt;<span class="sb">`</span>:<span class="w"> </span>0xc014369f<span class="w">      </span>0xc0142d4e<span class="w">      </span>0xc0142de5<span class="w">     </span>0xc011548b
+0xc02e537c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+32&gt;<span class="sb">`</span>:<span class="w"> </span>0xc0142d7d<span class="w">      </span>0xc01507a1<span class="w">      </span>0xc015042c<span class="w">     </span>0xc0101431
+0xc02e538c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+48&gt;<span class="sb">`</span>:<span class="w"> </span>0xc014249e<span class="w">      </span>0xc0115c6c<span class="w">      </span>0xc014fee7<span class="w">     </span>0xc0142725
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/x<span class="w"> </span>sys_call_table
+0xc011bc58<span class="w"> </span><span class="sb">`</span>&lt;sys_restart_syscall&gt;<span class="sb">`</span>:<span class="w">       </span>0xffe000ba
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/x<span class="w"> </span><span class="p">&amp;</span>sys_call_table
+0xc02e535c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table&gt;<span class="sb">`</span>:<span class="w">    </span>0xc011bc58
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/16<span class="w"> </span><span class="p">&amp;</span>sys_call_table
+0xc02e535c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table&gt;<span class="sb">`</span>:<span class="w">    </span>0xc011bc58<span class="w">      </span>0xc011482a<span class="w">      </span>0xc01013d3<span class="w">     </span>0xc014363d
+0xc02e536c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+16&gt;<span class="sb">`</span>:<span class="w"> </span>0xc014369f<span class="w">      </span>0xc0142d4e<span class="w">      </span>0xc0142de5<span class="w">     </span>0xc011548b
+0xc02e537c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+32&gt;<span class="sb">`</span>:<span class="w"> </span>0xc0142d7d<span class="w">      </span>0xc01507a1<span class="w">      </span>0xc015042c<span class="w">     </span>0xc0101431
+0xc02e538c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+48&gt;<span class="sb">`</span>:<span class="w"> </span>0xc014249e<span class="w">      </span>0xc0115c6c<span class="w">      </span>0xc014fee7<span class="w">     </span>0xc0142725
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/x<span class="w"> </span>sys_fork
+0xc01013d3<span class="w"> </span><span class="sb">`</span>&lt;sys_fork&gt;<span class="sb">`</span>:<span class="w">  </span>0x3824548b
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>disass<span class="w"> </span>sys_fork
+Dump<span class="w"> </span>of<span class="w"> </span>assembler<span class="w"> </span>code<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="k">function</span><span class="w"> </span>sys_fork:
+0xc01013d3<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+0&gt;<span class="sb">`</span>:<span class="w">        </span>mov<span class="w">    </span>0x38<span class="o">(</span>%esp<span class="o">)</span>,%edx
+0xc01013d7<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+4&gt;<span class="sb">`</span>:<span class="w">        </span>mov<span class="w">    </span><span class="nv">$0</span>x11,%eax
+0xc01013dc<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+9&gt;<span class="sb">`</span>:<span class="w">        </span>push<span class="w">   </span><span class="nv">$0</span>x0
+0xc01013de<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+11&gt;<span class="sb">`</span>:<span class="w">       </span>push<span class="w">   </span><span class="nv">$0</span>x0
+0xc01013e0<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+13&gt;<span class="sb">`</span>:<span class="w">       </span>push<span class="w">   </span><span class="nv">$0</span>x0
+0xc01013e2<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+15&gt;<span class="sb">`</span>:<span class="w">       </span>lea<span class="w">    </span>0x10<span class="o">(</span>%esp<span class="o">)</span>,%ecx
+0xc01013e6<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+19&gt;<span class="sb">`</span>:<span class="w">       </span>call<span class="w">   </span>0xc0111aab<span class="w"> </span><span class="sb">`</span>&lt;do_fork&gt;<span class="sb">`</span>
+0xc01013eb<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+24&gt;<span class="sb">`</span>:<span class="w">       </span>add<span class="w">    </span><span class="nv">$0</span>xc,%esp
+0xc01013ee<span class="w"> </span><span class="sb">`</span>&lt;sys_fork+27&gt;<span class="sb">`</span>:<span class="w">       </span>ret
+End<span class="w"> </span>of<span class="w"> </span>assembler<span class="w"> </span>dump.
+</pre></div>
+</div>
+<p>可以注意到未压缩的内核映像被用作 <strong class="command">gdb</strong> 的参数。在编译后，可以在内核源代码的根目录中找到该映像。</p>
+<p>使用 <strong class="command">gdb</strong> 进行调试的几个命令如下：</p>
+<ul class="simple">
+<li><p><strong class="command">x</strong> （examine）——用于显示指定地址的内存区域的内容（该地址可以是物理地址的值、符号或符号的地址）。它可以接受以下参数（以 <code class="code docutils literal notranslate"><span class="pre">/</span></code> 开头）：要显示数据的格式（<code class="code docutils literal notranslate"><span class="pre">x</span></code> 表示十六进制，<code class="code docutils literal notranslate"><span class="pre">d</span></code> 表示十进制，等等）、要显示的内存单元（memory unit）数量以及单个内存单元的大小。</p></li>
+<li><p><strong class="command">disassemble</strong> ——用于反汇编函数。</p></li>
+<li><p><strong class="command">p</strong> （print）——用于评估并显示表达式的值。可以通过参数指定要显示数据的格式（<code class="code docutils literal notranslate"><span class="pre">/x</span></code> 表示十六进制，<code class="code docutils literal notranslate"><span class="pre">/d</span></code> 表示十进制，等等）。</p></li>
+</ul>
+<p>对内核映像的分析是一种静态分析方法。如果我们想进行动态分析（分析内核的运行情况，而不仅仅是静态映像），我们可以使用 <code class="file docutils literal notranslate"><span class="pre">/proc/kcore</span></code>；这是内核的动态映像（存储在内存中）。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>student@eg106$<span class="w"> </span>gdb<span class="w"> </span>~/src/linux/vmlinux<span class="w"> </span>/proc/kcore
+Core<span class="w"> </span>was<span class="w"> </span>generated<span class="w"> </span>by<span class="w"> </span><span class="sb">`</span><span class="nv">root</span><span class="o">=</span>/dev/hda3<span class="w"> </span>ro<span class="err">'</span>.
+<span class="c1">#0  0x00000000 in ?? ()</span>
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>p<span class="w"> </span>sys_call_table
+<span class="nv">$1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-1072579496
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>p<span class="w"> </span>/x<span class="w"> </span>sys_call_table
+<span class="nv">$2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xc011bc58
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>p<span class="w"> </span>/x<span class="w"> </span><span class="p">&amp;</span>sys_call_table
+<span class="nv">$3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0xc02e535c
+<span class="o">(</span>gdb<span class="o">)</span><span class="w"> </span>x/16<span class="w"> </span><span class="p">&amp;</span>sys_call_table
+0xc02e535c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table&gt;<span class="sb">`</span>:<span class="w">    </span>0xc011bc58<span class="w">      </span>0xc011482a<span class="w">      </span>0xc01013d3<span class="w">     </span>0xc014363d
+0xc02e536c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+16&gt;<span class="sb">`</span>:<span class="w"> </span>0xc014369f<span class="w">      </span>0xc0142d4e<span class="w">      </span>0xc0142de5<span class="w">     </span>0xc011548b
+0xc02e537c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+32&gt;<span class="sb">`</span>:<span class="w"> </span>0xc0142d7d<span class="w">      </span>0xc01507a1<span class="w">      </span>0xc015042c<span class="w">     </span>0xc0101431
+0xc02e538c<span class="w"> </span><span class="sb">`</span>&lt;sys_call_table+48&gt;<span class="sb">`</span>:<span class="w"> </span>0xc014249e<span class="w">      </span>0xc0115c6c<span class="w">      </span>0xc014fee7<span class="w">     </span>0xc0142725
+</pre></div>
+</div>
+<p>使用内核的动态镜像有助于检测 <a class="reference external" href="http://zh.wikipedia.org/wiki/Rootkit">rootkit</a> 。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://linuxdriver.co.il/ldd3/linuxdrive3-CHP-4-SECT-6.html">Linux设备驱动程序第 3 版——调试器和相关工具</a></p></li>
+<li><p><a class="reference external" href="http://www.securityfocus.com/infocus/1811">在 Linux 中检测 Rootkit 和内核级入侵</a></p></li>
+<li><p><a class="reference external" href="http://user-mode-linux.sf.net/">用户模式 Linux</a></p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>获取堆栈跟踪<a class="headerlink" href="#id8" title="链接到此标题。"></a></h3>
+<p>有时，你需要获取有关执行路径到达某个特定点的信息。你可以使用 <strong class="command">cscope</strong> 或 LXR 来确定这些信息，但某些函数从许多执行路径调用，这使得这种方法变得困难。</p>
+<p>在这些情况下，使用函数 <code class="code docutils literal notranslate"><span class="pre">dump_stack()</span></code> 获取堆栈跟踪非常有用。</p>
+</section>
+</section>
+<section id="id9">
+<h2>文档<a class="headerlink" href="#id9" title="链接到此标题。"></a></h2>
+<p>与用户空间编程相比，内核开发是一个困难的过程。内核的 API 和用户空间不同，内核子系统的复杂性也更高，因此需要额外的准备工作。相关的文档比较零散，有时候需要查阅多个来源才能对某个方面有较全面的了解。</p>
+<p>Linux 内核的主要优势是可以访问源代码和其开放式开发系统。因此，互联网上存在大量的内核相关文档。</p>
+<p>以下是与 Linux 内核相关的一些链接：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="http://kernelnewbies.org">KernelNewbies</a></p></li>
+<li><p><a class="reference external" href="http://kernelnewbies.org/KernelHacking">KernelNewbies——内核编程</a></p></li>
+<li><p><a class="reference external" href="http://www.tldp.org/HOWTO/KernelAnalysis-HOWTO.html">内核分析——HOWTO</a></p></li>
+<li><p><a class="reference external" href="http://web.archive.org/web/20090228191439/http://www.linuxhq.com/lkprogram.html">Linux 内核编程</a></p></li>
+<li><p><a class="reference external" href="http://en.wikibooks.org/wiki/Linux_kernel">Linux 内核——Wikibooks</a></p></li>
+</ul>
+<p>这些链接并不全面。使用 <a class="reference external" href="http://www.google.com">互联网</a> 和 <a class="reference external" href="http://lxr.free-electrons.com/">内核源代码</a> 是必不可少的。</p>
+</section>
+<section id="id10">
+<h2>练习<a class="headerlink" href="#id10" title="链接到此标题。"></a></h2>
+<section id="id11">
+<h3>备注<a class="headerlink" href="#id11" title="链接到此标题。"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<ul class="simple">
+<li><p>通常，开发内核模块的步骤如下：</p>
+<ul>
+<li><p>编辑模块源代码（在物理机上）；</p></li>
+<li><p>编译模块（在物理机上）；</p></li>
+<li><p>生成用于虚拟机的最小镜像；该镜像包含内核、你的模块、busybox 以及测试程序；</p></li>
+<li><p>使用 QEMU 启动虚拟机；</p></li>
+<li><p>在虚拟机中运行测试。</p></li>
+</ul>
+</li>
+<li><p>当使用 cscope 时，请使用文件 <code class="file docutils literal notranslate"><span class="pre">~/src/linux</span></code>。如果没有文件 <code class="file docutils literal notranslate"><span class="pre">cscope.out</span></code>，可以使用命令 <strong class="command">make ARCH=x86 cscope</strong> 来生成它。</p></li>
+<li><p>你可以在 <a class="reference internal" href="../info/vm.html#vm-link"><span class="std std-ref">推荐配置</span></a> 找到有关虚拟机的更多详细信息。</p></li>
+</ul>
+</div>
+<div class="admonition important">
+<p class="admonition-title">重要</p>
+<p>在解决练习之前, 请 <strong>仔细</strong> 阅读所有要点。</p>
+</div>
+</section>
+<section id="id12">
+<h3>启动虚拟机<a class="headerlink" href="#id12" title="链接到此标题。"></a></h3>
+<p>虚拟机基础设施摘要：</p>
+<ul class="simple">
+<li><p><code class="file docutils literal notranslate"><span class="pre">~/src/linux</span></code> ——Linux 内核源代码，用于编译模块。该目录包含文件 <code class="file docutils literal notranslate"><span class="pre">cscope.out</span></code>，用于在源代码树中导航。</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">~/src/linux/tools/labs/qemu</span></code> ——用于生成和运行 QEMU 虚拟机的脚本和辅助文件。</p></li>
+</ul>
+<p>要启动虚拟机，请在目录 <code class="file docutils literal notranslate"><span class="pre">~/src/linux/tools/labs</span></code> 中运行 <strong class="command">make boot</strong>：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>student@eg106:~$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/src/linux/tools/labs
+student@eg106:~/src/linux/tools/labs$<span class="w"> </span>make<span class="w"> </span>boot
+</pre></div>
+</div>
+<p>默认情况下，你不会获得提示符或任何图形界面，但你可以使用 <strong class="command">minicom</strong> 或 <strong class="command">screen</strong> 连接到虚拟机提供的控制台。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>student@eg106:~/src/linux/tools/labs$<span class="w"> </span>minicom<span class="w"> </span>-D<span class="w"> </span>serial.pts
+
+&lt;按回车键&gt;
+
+qemux86<span class="w"> </span>login:
+Poky<span class="w"> </span><span class="o">(</span>Yocto<span class="w"> </span>Project<span class="w"> </span>Reference<span class="w"> </span>Distro<span class="o">)</span><span class="w"> </span><span class="m">2</span>.3<span class="w"> </span>qemux86<span class="w"> </span>/dev/hvc0
+</pre></div>
+</div>
+<p>另外，也可以使用命令 <strong class="command">QEMU_DISPLAY=gtk make boot</strong> 启动虚拟机，这种情况下虚拟机带有图形界面支持。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>要访问虚拟机，请在登录提示符处输入用户名 <code class="code docutils literal notranslate"><span class="pre">root</span></code>；无需输入密码。虚拟机将以 root 帐户的权限启动。</p>
+</div>
+</section>
+<section id="id13">
+<h3>添加和使用虚拟磁盘<a class="headerlink" href="#id13" title="链接到此标题。"></a></h3>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>如果你没有文件 <code class="file docutils literal notranslate"><span class="pre">mydisk.img</span></code>，你可以从地址 <a class="reference external" href="http://elf.cs.pub.ro/so2/res/laboratoare/mydisk.img">http://elf.cs.pub.ro/so2/res/laboratoare/mydisk.img</a> 下载它。该文件必须放在 <code class="file docutils literal notranslate"><span class="pre">tools/labs</span></code> 目录下。</p>
+</div>
+<p>在 <code class="file docutils literal notranslate"><span class="pre">~/src/linux/tools/labs</span></code> 目录下，有一个新的虚拟机磁盘，文件名为 <code class="file docutils literal notranslate"><span class="pre">mydisk.img</span></code>。我们需要将该磁盘添加到虚拟机并在虚拟机中使用它。</p>
+<p>编辑 <code class="file docutils literal notranslate"><span class="pre">qemu/Makefile</span></code> 文件，在 <code class="code docutils literal notranslate"><span class="pre">QEMU_OPTS</span></code> 变量中添加 <code class="code docutils literal notranslate"><span class="pre">-drive</span> <span class="pre">file=mydisk.img,if=virtio,format=raw</span></code>。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>qemu 中已经添加了两个磁盘（disk1.img 和 disk2.img）。你需要在它们之后添加新的磁盘。在这种情况下，新的磁盘可以通过 <code class="file docutils literal notranslate"><span class="pre">/dev/vdd</span></code> 访问（vda 是根分区，vdb 是 disk1，vdc 是 disk2）。</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>你不需要在 <code class="file docutils literal notranslate"><span class="pre">/dev</span></code> 中手动创建新磁盘的条目，因为虚拟机使用的是 <strong class="command">devtmpfs</strong>。</p>
+</div>
+<p>在 <code class="file docutils literal notranslate"><span class="pre">tools/labs</span></code> 目录下运行 <code class="code docutils literal notranslate"><span class="pre">make</span></code> 命令以启动虚拟机。创建 <code class="file docutils literal notranslate"><span class="pre">/test</span></code> 目录，并尝试挂载新的磁盘：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>/test
+mount<span class="w"> </span>/dev/vdd<span class="w"> </span>/test
+</pre></div>
+</div>
+<p>我们无法挂载该虚拟磁盘，因为内核不支持 <code class="file docutils literal notranslate"><span class="pre">mydisk.img</span></code> 的文件系统。你需要识别出 <code class="file docutils literal notranslate"><span class="pre">mydisk.img</span></code> 的文件系统类型，并在编译内核时在内核中添加对该文件系统的支持。</p>
+<p>关闭虚拟机（关闭 QEMU 窗口，无需使用其他命令）。在物理机上使用 <strong class="command">file</strong> 命令查看 <code class="file docutils literal notranslate"><span class="pre">mydisk.img</span></code> 文件的文件系统类型。可以识别出它是 <strong class="command">btrfs</strong> 文件系统。</p>
+<p>你需要在内核中启用 <strong class="command">btrfs</strong> 支持并重新编译内核镜像。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>如果在执行 <strong class="command">make menuconfig</strong> 命令时收到错误提示，可能是因为你没有安装 <strong class="command">libncurses5-dev</strong> 包。使用以下命令安装它：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">libncurses5</span><span class="o">-</span><span class="n">dev</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>进入 <code class="file docutils literal notranslate"><span class="pre">~/src/linux/</span></code> 子目录。运行 <strong class="command">make menuconfig</strong> 命令，进入 <em>File systems</em> 部分。启用 <em>Btrfs filesystem support</em> 选项。你需要使用内置选项（而不是模块），即 <strong class="command">&lt;*&gt;</strong> 必须出现在选项旁边（<strong>不是</strong> <strong class="command">&lt;M&gt;</strong>）。</p>
+<p>保存你所做的配置。使用默认配置文件（<code class="file docutils literal notranslate"><span class="pre">config</span></code>）。</p>
+<p>在内核源代码子目录（<code class="file docutils literal notranslate"><span class="pre">~/src/linux/</span></code>）中使用以下命令重新编译：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span>
+</pre></div>
+</div>
+<p>为了加快速度，你可以使用 <strong class="command">-j</strong> 选项并行运行多个任务。通常建议使用 <strong class="command">CPU 数量+1</strong>：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="o">-</span><span class="n">j5</span>
+</pre></div>
+</div>
+</div>
+<p>内核重新编译完成后，<strong>重新启动</strong> QEMU 虚拟机：也就是在子目录中执行 <strong class="command">make</strong> 命令。你无需复制任何内容，因为 <code class="file docutils literal notranslate"><span class="pre">bzImage</span></code> 文件是符号链接，指向你刚刚重新编译完成的内核映像。</p>
+<p>在 QEMU 虚拟机内部，再次执行 <strong class="command">mkdir</strong> 和 <strong class="command">mount</strong> 操作。有了对 <strong class="command">btrfs</strong> 文件系统的支持，现在 <strong class="command">mount</strong> 命令将成功完成。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在做作业时，无需重新编译内核，因为你只需要使用内核模块。然而，熟悉配置和重新编译内核很重要。</p>
+</div>
+<p>如果你仍然想重新编译内核，请备份 <code class="file docutils literal notranslate"><span class="pre">bzImage</span></code> 文件（在 ~/src/linux 的链接中有完整路径）。借此你可以返回到初始配置，拥有与 vmchecker 完全相同的环境。</p>
+</section>
+<section id="gdb-qemu">
+<h3>GDB 和 QEMU<a class="headerlink" href="#gdb-qemu" title="链接到此标题。"></a></h3>
+<p>我们可以实时对 QEMU 虚拟机进行调查和排除问题 。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>你还可以使用 <strong class="command">GDB Dashboard</strong> 插件，以获得友好的界面。系统必须有安装 Python，才能成功编译 <strong class="command">gdb</strong>。</p>
+<p>要想安装它，你只需运行：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">wget</span> <span class="o">-</span><span class="n">P</span> <span class="o">~</span> <span class="n">git</span><span class="o">.</span><span class="n">io</span><span class="o">/.</span><span class="n">gdbinit</span>
+</pre></div>
+</div>
+</div>
+<p>为此，我们首先启动 QEMU 虚拟机。然后，我们可以使用以下命令通过 <strong class="command">gdb</strong> 连接到 <strong>正在运行的 QEMU 虚拟机</strong>：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">gdb</span>
+</pre></div>
+</div>
+<p>我们在 QEMU 命令中使用了 <strong class="command">-s</strong> 参数，这意味着 QEMU 会监听 <code class="code docutils literal notranslate"><span class="pre">1234</span></code> 端口，等待 <strong class="command">gdb</strong> 的连接。我们可以使用 <strong class="command">gdb</strong> 的 <strong>远程目标</strong> 功能来进行调试。现有的 <code class="file docutils literal notranslate"><span class="pre">Makefile</span></code> 已经帮我们处理了相关细节。</p>
+<p>当你附加调试器到一个进程时，该进程会暂停。你可以添加断点并检查进程的当前状态。</p>
+<p>附加 gdb 到 QEMU 虚拟机（使用 <strong class="command">make gdb</strong> 命令）并在 <strong class="command">gdb</strong> 控制台中使用以下命令在 <code class="code docutils literal notranslate"><span class="pre">sys_access</span></code> 函数中设置断点：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">break</span> <span class="n">sys_access</span>
+</pre></div>
+</div>
+<p>此时，虚拟机已暂停。要继续执行（直到调用 <code class="code docutils literal notranslate"><span class="pre">sys_access</span></code> 函数），请在 <strong class="command">gdb</strong> 控制台中使用命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">continue</span>
+</pre></div>
+</div>
+<p>此时，虚拟机处于活动状态并具有可用的控制台。要进行 <code class="code docutils literal notranslate"><span class="pre">sys_access</span></code> 调用，我们可以使用 <strong class="command">ls</strong> 命令。请注意，此时虚拟机再次被 <strong class="command">gdb</strong> 暂停，并且在 <strong class="command">gdb</strong> 控制台中出现了相应的 <code class="code docutils literal notranslate"><span class="pre">sys_access</span></code> 回调消息。</p>
+<p>使用 <strong class="command">step</strong> 、<strong class="command">continue</strong> 或 <strong class="command">next</strong> 指令逐步跟踪代码执行。你可能不完全理解整个执行过程，所以可以使用 <strong class="command">list</strong> 和 <strong class="command">backtrace</strong> 等命令来跟踪执行流程。</p>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>在 <strong class="command">gdb</strong> 提示符处，你可以按 <strong class="command">Enter</strong> (不输入其他内容) 来重新运行上一条命令。</p>
+</div>
+</section>
+<section id="gdb">
+<h3>4. GDB 探索<a class="headerlink" href="#gdb" title="链接到此标题。"></a></h3>
+<p>使用 <strong class="command">gdb</strong> 命令显示创建内核线程（<cite>kernel_thread</cite>）的函数的源代码。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>你可以使用 GDB 进行静态内核分析，在内核源代码目录中执行类似以下命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gdb</span> <span class="n">vmlinux</span>
+</pre></div>
+</div>
+<p>请参阅实验中的 <a class="reference external" href="#gdb-linux">gdb (Linux)</a> 部分。</p>
+</div>
+<p>使用 <cite>gdb</cite> 命令找到 <cite>jiffies</cite> 变量在内存中的地址和内容。<code class="code docutils literal notranslate"><span class="pre">jiffies</span></code> 变量保存了系统启动以来的时钟节拍数。</p>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>要跟踪 jiffies 变量的值，可以在 <strong class="command">gdb</strong> 中使用动态分析，运行以下命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">gdb</span>
+</pre></div>
+</div>
+<p>就像前面的练习一样。</p>
+<p>请参阅实验室中的 <a class="reference external" href="#gdb-linux">gdb (Linux)</a> 部分。</p>
+</div>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p><code class="code docutils literal notranslate"><span class="pre">jiffies</span></code> 是一个 64 位变量。
+可以发现它的地址与 <code class="code docutils literal notranslate"><span class="pre">jiffies_64</span></code> 变量相同。</p>
+<p>要查看 64 位变量的内容，请在 <strong class="command">gdb</strong> 控制台中使用以下命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">/</span><span class="n">gx</span> <span class="o">&amp;</span> <span class="n">jiffies</span>
+</pre></div>
+</div>
+<p>如果要显示 32 位变量的内容，可以在 <strong class="command">gdb</strong> 控制台中使用以下命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">/</span><span class="n">wx</span> <span class="o">&amp;</span> <span class="n">jiffies</span>
+</pre></div>
+</div>
+</div>
+<p><a href="#id14"><span class="problematic" id="id15">``</span></a><a href="#id16"><span class="problematic" id="id17">`</span></a></p>
+</section>
+<section id="id18">
+<h3>5. Cscope 探索<a class="headerlink" href="#id18" title="链接到此标题。"></a></h3>
+<p>使用 LXR 或 cscope 在 <code class="file docutils literal notranslate"><span class="pre">~/src/linux/</span></code> 目录下查找特定结构或函数的位置。</p>
+<p>Cscope 索引文件已生成。使用 <strong class="command">vim</strong> 和其他相关命令来滚动浏览源代码。例如，使用以下命令：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">vim</span>
+</pre></div>
+</div>
+<p>打开 <strong class="command">vim</strong> 编辑器。然后，在编辑器内部使用以下命令：</p>
+<p><strong class="command">:cs find g task_struct</strong></p>
+<p>找到定义以下数据类型的文件：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">task_struct</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">semaphore</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">list_head</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spinlock_t</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">file_system_type</span></code></p></li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>对于特定结构，只需搜索其名称。</p>
+<p>例如，在 <strong class="command">struct task_struct</strong> 的情况下，搜索 <strong class="command">task_struct</strong> 字符串。</p>
+</div>
+<p>通常，你会得到更多匹配项。要找到你感兴趣的匹配项，请执行以下操作：</p>
+<ol class="arabic simple">
+<li><p>使用 <strong class="command">vim</strong> 的 <strong class="command">:copen</strong> 命令列出所有匹配项。</p></li>
+<li><p>通过查找左括号（<strong class="command">{</strong>），即结构定义行上的单个字符，找到正确的匹配项，要搜索左括号，可以在 <strong class="command">vim</strong> 中使用 <strong class="command">/{</strong>。</p></li>
+<li><p>在相应的行上，按下 <strong class="command">Enter</strong> 键进入定义变量的源代码。</p></li>
+<li><p>使用命令 <strong class="command">:cclose</strong> 关闭次要窗口。</p></li>
+</ol>
+<p>找到声明以下全局内核变量的文件：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sys_call_table</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">file_systems</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">current</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">chrdevs</span></code></p></li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>要做到这一点，使用带有以下语法的 <strong class="command">vim</strong> 命令：</p>
+<p><strong class="command">:cs f g &lt;symbol&gt;</strong></p>
+<p>其中 <strong class="command">&lt;symbol&gt;</strong> 是要搜索的符号的名称。</p>
+</div>
+<p>找到声明以下函数的文件：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">copy_from_user</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vmalloc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">schedule_timeout</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">add_timer</span></code></p></li>
+</ul>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>要做到这一点，使用带有以下语法的 <strong class="command">vim</strong> 命令：</p>
+<p><strong class="command">:cs f g &lt;symbol&gt;</strong></p>
+<p>其中:command:<a href="#id19"><span class="problematic" id="id20">`</span></a>&lt;symbol&gt;`是要搜索的符号的名称。</p>
+</div>
+<p>顺序浏览以下的数据结构：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">task_struct</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">mm_struct</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">vm_area_struct</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">struct</span> <span class="pre">vm_operations_struct</span></code></p></li>
+</ul>
+<p>也就是说，你访问一个结构，然后找到其中具有下一个结构数据类型的字段，访问相应的字段，依此类推。注意这些结构定义在哪些文件中；这将对接下来的实验有用。</p>
+<div class="admonition hint">
+<p class="admonition-title">提示</p>
+<p>要在 <strong class="command">vim</strong> 中搜索符号（<strong class="command">vim</strong> 带有 <strong class="command">cscope</strong> 支持），可以将光标放在符号上，并使用键盘快捷键 <strong class="command">Ctrl+]</strong>。</p>
+<p>要返回到上一个匹配项（在搜索/跳转之前的匹配项），请使用键盘快捷键 <strong class="command">Ctrl+o</strong>。</p>
+<p>要向前进行搜索（返回到 <strong class="command">Ctrl+o</strong> 之前的匹配项），请使用键盘快捷键 <strong class="command">Ctrl+i</strong>。</p>
+</div>
+<p>按照上述说明，找到并浏览以下函数调用序列：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bio_alloc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bio_alloc_bioset</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bvec_alloc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kmem_cache_alloc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slab_alloc</span></code></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>阅读实验中的 <a class="reference external" href="#cscope">cscope</a> 或 <a class="reference external" href="#lxr-cross-reference">LXR 交叉引用</a> 部分。</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="infrastructure.html" class="btn btn-neutral float-left" title="基础设施" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="kernel_modules.html" class="btn btn-neutral float-right" title="内核模块" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 翻译版权属于原作者。
+      <span class="lastupdated">最后更新于 2026 年 12 月 23 日.
+      </span></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
