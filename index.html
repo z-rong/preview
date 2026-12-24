@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="z-rong 的个人空间：文件查看与音乐播放，切换互不影响，音乐可后台持续播放。" />
+  <meta name="description" content="z-rong 的个人空间：文件查看、音乐播放与 Linux 内核实验，切换互不影响，音乐可后台持续播放。" />
   <title>z-rong · 我的空间</title>
   <style>
     :root { --bar-h: 54px; }
@@ -74,7 +74,7 @@
       100% { box-shadow: 0 0 0 0 rgba(53, 208, 127, 0); }
     }
 
-    /* ---------- 内容面板（两个 iframe 常驻，仅切换可见性，绝不卸载） ---------- */
+    /* ---------- 内容面板（iframe 常驻，仅切换可见性，绝不卸载） ---------- */
     .panels {
       flex: 1 1 auto;
       position: relative;
@@ -109,9 +109,12 @@
     <button class="app-tab" data-tab="music" role="tab" aria-selected="false">
       <span class="ico">🎵</span><span>音乐播放</span>
     </button>
+    <button class="app-tab" data-tab="kernel" role="tab" aria-selected="false">
+      <span class="ico">🐧</span><span>内核实验</span>
+    </button>
 
     <span class="tabs-spacer"></span>
-    <span class="playing-hint" id="playingHint" title="音乐正在后台播放，切到文件查看不会中断">
+    <span class="playing-hint" id="playingHint" title="音乐正在后台播放，切到其他标签不会中断">
       <span class="playing-hint__dot"></span>音乐播放中…
     </span>
   </nav>
@@ -121,6 +124,8 @@
     <iframe id="panel-files" class="panel active" src="readme-view/index.html" title="文件查看" allow="autoplay"></iframe>
     <!-- 音乐播放：独立目录 music-player/（常驻，切换不卸载，保证后台继续播放） -->
     <iframe id="panel-music" class="panel" src="music-player/index.html" title="音乐播放" allow="autoplay"></iframe>
+    <!-- 内核实验：独立目录 kernel-lab/（首次切换到本标签时才懒加载，之后常驻以保留阅读位置） -->
+    <iframe id="panel-kernel" class="panel" data-src="kernel-lab/index.html" title="内核实验"></iframe>
   </div>
 
   <script>
@@ -130,13 +135,19 @@
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.app-tab'));
       var panels = {
         files: document.getElementById('panel-files'),
-        music: document.getElementById('panel-music')
+        music: document.getElementById('panel-music'),
+        kernel: document.getElementById('panel-kernel')
       };
       var hint = document.getElementById('playingHint');
       var musicFrame = panels.music;
 
       function activate(name) {
         if (!panels[name]) name = 'files';
+        // 懒加载：带 data-src 的面板首次切换到时才真正加载；之后 src 保留、面板常驻，不卸载。
+        var panel = panels[name];
+        if (panel && panel.dataset && panel.dataset.src && !panel.getAttribute('src')) {
+          panel.setAttribute('src', panel.dataset.src);
+        }
         tabs.forEach(function (t) {
           var on = t.getAttribute('data-tab') === name;
           t.classList.toggle('active', on);
@@ -154,7 +165,7 @@
 
       var saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      activate(saved === 'music' ? 'music' : 'files');
+      activate(saved && panels[saved] ? saved : 'files');
 
       // 监听播放器 iframe 的播放状态，用于点“文件查看”时显示“音乐播放中”提示。
       // 播放器通过 postMessage 上报 { type:'mp-playing', playing:true/false }。
